@@ -1,0 +1,27 @@
+// Recursos de SISTD.exe: icono e información de versión
+#include <winver.h>
+1 ICON "sistd.ico"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "0C0A04B0"
+    BEGIN
+      VALUE "CompanyName", "Trabajo de Curso IA y Aprendizaje Automatico"
+      VALUE "FileDescription", "SISTD - Riesgo de enfermedad cardiaca (academico)"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "InternalName", "SISTD"
+      VALUE "OriginalFilename", "SISTD.exe"
+      VALUE "ProductName", "SISTD"
+      VALUE "ProductVersion", "1.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0C0A, 1200
+  END
+END

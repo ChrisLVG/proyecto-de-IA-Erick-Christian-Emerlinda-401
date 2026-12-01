@@ -1,0 +1,13 @@
+,veces_elegida,fraccion_folds
+sex,15,1.0
+cp,15,1.0
+thalach,15,1.0
+exang,15,1.0
+oldpeak,15,1.0
+slope,15,1.0
+ca,15,1.0
+thal,15,1.0
+chol,12,0.8
+trestbps,1,0.06666666666666667
+age,1,0.06666666666666667
+restecg,1,0.06666666666666667

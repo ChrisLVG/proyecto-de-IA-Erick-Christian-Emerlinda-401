@@ -1,0 +1,16 @@
+# Dependencias del SISTD (Python 3.12). Versiones fijadas con `pip freeze`
+# tras instalar y verificar el proyecto (solo las librerías que usa el código).
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+joblib==1.6.0
+PyYAML==6.0.4
+jsonschema==4.26.0
+pytest==9.2.0
+# Informe en Word de la interfaz gráfica (src/informe.py)
+python-docx==1.2.0
+lxml==6.2.1
+# Solo para la descarga inicial del dataset (scripts/download_data.py)
+ucimlrepo==0.0.7

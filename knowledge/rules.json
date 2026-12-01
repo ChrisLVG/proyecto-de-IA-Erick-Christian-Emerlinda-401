@@ -1,0 +1,360 @@
+{
+  "metadata": {
+    "dominio": "Apoyo a la decisión: riesgo de enfermedad cardíaca (UCI Heart Disease, Cleveland)",
+    "version": "1.0.0",
+    "aviso_legal": "Sistema académico y educativo de apoyo a la decisión. No es una herramienta diagnóstica y no sustituye la valoración de un profesional de la salud.",
+    "fuentes": {
+      "S1": "Whelton PK et al. 2017 ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. Hypertension 2018;71:1269-1324 (categorías de presión arterial; se mantienen en la guía AHA/ACC 2025).",
+      "S2": "Colesterol total: <200 deseable, 200-239 límite alto, >=240 alto (NCEP ATP III, Circulation 2002;106(25):3143; categorías también usadas por la AHA).",
+      "S3": "American Diabetes Association. Standards of Medical Care in Diabetes. Diabetes Care 2019;42(Suppl 1) (glucemia en ayunas: <=99 normal, 100-125 alterada, >=126 diabetes).",
+      "S4": "Pruebas de esfuerzo y ECG (depresión del ST, respuesta de frecuencia cardíaca): guía ACC/AHA de pruebas de ejercicio. PENDIENTE: el estudiante debe localizar y citar la referencia exacta.",
+      "S5": "Detrano R et al. (1989). International application of a new probability algorithm for the diagnosis of coronary artery disease. Am J Cardiol. Documentación de variables de UCI.",
+      "S6": "Decisión de diseño del equipo (criterios de plausibilidad e integración ML-conocimiento)."
+    }
+  },
+  "reglas": [
+    {
+      "id": "V01",
+      "tipo": "validacion",
+      "prioridad": 90,
+      "si": {"any": [
+        {"hecho": "trestbps", "op": "lt", "valor": 70},
+        {"hecho": "trestbps", "op": "gt", "valor": 250},
+        {"hecho": "chol", "op": "lt", "valor": 100},
+        {"hecho": "chol", "op": "gt", "valor": 600},
+        {"hecho": "thalach", "op": "lt", "valor": 60},
+        {"hecho": "thalach", "op": "gt", "valor": 220},
+        {"hecho": "age", "op": "lt", "valor": 18},
+        {"hecho": "age", "op": "gt", "valor": 100}
+      ]},
+      "entonces": {"asertar": {"dato_atipico": true}},
+      "fuente": "S6",
+      "estado_verificacion": "decision_de_diseno",
+      "explicacion": "Algún valor está fuera de un rango fisiológico plausible; verificar la captura de datos."
+    },
+    {
+      "id": "V02",
+      "tipo": "validacion",
+      "prioridad": 90,
+      "si": {"all": [{"hecho": "imputed_count", "op": "gte", "valor": 1}]},
+      "entonces": {"asertar": {"dato_imputado": true}},
+      "fuente": "S6",
+      "estado_verificacion": "decision_de_diseno",
+      "explicacion": "Se imputó al menos una variable faltante; la predicción es menos fiable."
+    },
+    {
+      "id": "D01",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [{"hecho": "trestbps", "op": "gte", "valor": 140}]},
+      "entonces": {"asertar": {"bp_cat": "hta_estadio2_sistolica", "rf_bp": true}},
+      "fuente": "S1",
+      "estado_verificacion": "verificada",
+      "explicacion": "Presión sistólica en reposo >= 140 mm Hg: hipertensión estadio 2 (por sistólica); factor de riesgo de presión arterial."
+    },
+    {
+      "id": "D02",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [
+        {"hecho": "trestbps", "op": "gte", "valor": 130},
+        {"hecho": "trestbps", "op": "lt", "valor": 140}
+      ]},
+      "entonces": {"asertar": {"bp_cat": "hta_estadio1_sistolica"}},
+      "fuente": "S1",
+      "estado_verificacion": "verificada",
+      "explicacion": "Presión sistólica en reposo entre 130 y 139 mm Hg: hipertensión estadio 1 (por sistólica)."
+    },
+    {
+      "id": "D03",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [
+        {"hecho": "trestbps", "op": "gte", "valor": 120},
+        {"hecho": "trestbps", "op": "lt", "valor": 130}
+      ]},
+      "entonces": {"asertar": {"bp_cat": "elevada_sistolica"}},
+      "fuente": "S1",
+      "estado_verificacion": "verificada",
+      "explicacion": "Presión sistólica en reposo entre 120 y 129 mm Hg: presión elevada (por sistólica)."
+    },
+    {
+      "id": "D04",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [{"hecho": "trestbps", "op": "lt", "valor": 120}]},
+      "entonces": {"asertar": {"bp_cat": "normal_sistolica"}},
+      "fuente": "S1",
+      "estado_verificacion": "verificada",
+      "explicacion": "Presión sistólica en reposo < 120 mm Hg: normal. Nota: el dataset solo tiene presión sistólica, por eso las categorías se asignan solo por sistólica."
+    },
+    {
+      "id": "D05",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [{"hecho": "chol", "op": "gte", "valor": 240}]},
+      "entonces": {"asertar": {"chol_cat": "alto", "rf_chol": true}},
+      "fuente": "S2",
+      "estado_verificacion": "verificada",
+      "explicacion": "Colesterol total >= 240 mg/dl: alto; factor de riesgo de colesterol."
+    },
+    {
+      "id": "D06",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [
+        {"hecho": "chol", "op": "gte", "valor": 200},
+        {"hecho": "chol", "op": "lt", "valor": 240}
+      ]},
+      "entonces": {"asertar": {"chol_cat": "limite_alto"}},
+      "fuente": "S2",
+      "estado_verificacion": "verificada",
+      "explicacion": "Colesterol total entre 200 y 239 mg/dl: límite alto."
+    },
+    {
+      "id": "D07",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [{"hecho": "chol", "op": "lt", "valor": 200}]},
+      "entonces": {"asertar": {"chol_cat": "deseable"}},
+      "fuente": "S2",
+      "estado_verificacion": "verificada",
+      "explicacion": "Colesterol total < 200 mg/dl: deseable."
+    },
+    {
+      "id": "D08",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [{"hecho": "fbs", "op": "eq", "valor": 1}]},
+      "entonces": {"asertar": {"rf_glu": true}},
+      "fuente": "S3",
+      "estado_verificacion": "verificada",
+      "explicacion": "El dataset solo indica glucemia en ayunas > 120 mg/dl; no equivale exactamente a los umbrales de 100 y 126 mg/dl de la ADA, por lo que se trata como indicio y no como diagnóstico."
+    },
+    {
+      "id": "D09",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [{"hecho": "oldpeak", "op": "gte", "valor": 2.0}]},
+      "entonces": {"asertar": {"st_dep": "marcada", "stress_positive": true}},
+      "fuente": "S4",
+      "estado_verificacion": "por_verificar",
+      "explicacion": "Depresión del ST inducida por ejercicio >= 2.0 mm: marcada; prueba de esfuerzo positiva."
+    },
+    {
+      "id": "D10",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [
+        {"hecho": "oldpeak", "op": "gte", "valor": 1.0},
+        {"hecho": "oldpeak", "op": "lt", "valor": 2.0}
+      ]},
+      "entonces": {"asertar": {"st_dep": "significativa", "stress_positive": true}},
+      "fuente": "S4",
+      "estado_verificacion": "por_verificar",
+      "explicacion": "Depresión del ST inducida por ejercicio entre 1.0 y 1.9 mm: significativa; prueba de esfuerzo positiva."
+    },
+    {
+      "id": "D11",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [{"hecho": "oldpeak", "op": "lt", "valor": 1.0}]},
+      "entonces": {"asertar": {"st_dep": "no_significativa"}},
+      "fuente": "S4",
+      "estado_verificacion": "por_verificar",
+      "explicacion": "Depresión del ST inducida por ejercicio < 1.0 mm: no significativa."
+    },
+    {
+      "id": "D12",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [{"hecho": "exang", "op": "eq", "valor": 1}]},
+      "entonces": {"asertar": {"stress_positive": true}},
+      "fuente": "S4",
+      "estado_verificacion": "por_verificar",
+      "explicacion": "Angina inducida por el ejercicio: prueba de esfuerzo positiva."
+    },
+    {
+      "id": "D13",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [
+        {"hecho": "slope", "op": "eq", "valor": 3},
+        {"hecho": "oldpeak", "op": "gte", "valor": 1.0}
+      ]},
+      "entonces": {"asertar": {"stress_positive": true}},
+      "fuente": "S4",
+      "estado_verificacion": "por_verificar",
+      "explicacion": "Segmento ST descendente en el pico del ejercicio con depresión del ST >= 1.0 mm: prueba de esfuerzo positiva."
+    },
+    {
+      "id": "D14",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [{"hecho": "hr_pct_pred", "op": "lt", "valor": 0.85}]},
+      "entonces": {"asertar": {"hr_response": "reducida"}},
+      "fuente": "S4",
+      "estado_verificacion": "por_verificar",
+      "explicacion": "Frecuencia máxima alcanzada inferior al 85 % de la estimada por edad (220 - edad)."
+    },
+    {
+      "id": "D15",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"any": [
+        {"all": [
+          {"hecho": "sex", "op": "eq", "valor": 1},
+          {"hecho": "age", "op": "gte", "valor": 45}
+        ]},
+        {"all": [
+          {"hecho": "sex", "op": "eq", "valor": 0},
+          {"hecho": "age", "op": "gte", "valor": 55}
+        ]}
+      ]},
+      "entonces": {"asertar": {"rf_age": true}},
+      "fuente": "S2",
+      "estado_verificacion": "por_verificar",
+      "explicacion": "Edad como factor de riesgo: hombre >= 45 años o mujer >= 55 años (umbral atribuido a NCEP ATP III; referencia por localizar y confirmar)."
+    },
+    {
+      "id": "D16",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [{"hecho": "ca", "op": "gte", "valor": 1}]},
+      "entonces": {"asertar": {"imaging_signal": true}},
+      "fuente": "S5",
+      "estado_verificacion": "por_verificar",
+      "explicacion": "Al menos un vaso principal coloreado por fluoroscopia: señal en pruebas de imagen (valor clínico por verificar)."
+    },
+    {
+      "id": "D17",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"all": [{"hecho": "thal", "op": "in", "valor": [6, 7]}]},
+      "entonces": {"asertar": {"imaging_signal": true}},
+      "fuente": "S5",
+      "estado_verificacion": "por_verificar",
+      "explicacion": "Gammagrafía con talio con defecto fijo o reversible: señal en pruebas de imagen (valor clínico por verificar)."
+    },
+    {
+      "id": "D18",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"any": [
+        {"hecho": "rf_bp", "op": "eq", "valor": true},
+        {"hecho": "rf_chol", "op": "eq", "valor": true},
+        {"hecho": "rf_glu", "op": "eq", "valor": true},
+        {"hecho": "rf_age", "op": "eq", "valor": true}
+      ]},
+      "entonces": {"asertar": {"rf_any": true}},
+      "fuente": "S6",
+      "estado_verificacion": "decision_de_diseno",
+      "explicacion": "Presenta al menos un factor de riesgo cardiovascular clásico (presión, colesterol, glucemia o edad)."
+    },
+    {
+      "id": "D19",
+      "tipo": "derivacion",
+      "prioridad": 50,
+      "si": {"op": "count_true_gte", "hechos": ["rf_bp", "rf_chol", "rf_glu", "rf_age"], "valor": 2},
+      "entonces": {"asertar": {"rf_multiple": true}},
+      "fuente": "S6",
+      "estado_verificacion": "decision_de_diseno",
+      "explicacion": "Presenta dos o más factores de riesgo cardiovascular clásicos."
+    },
+    {
+      "id": "C01",
+      "tipo": "conclusion",
+      "prioridad": 100,
+      "si": {"all": [
+        {"hecho": "ml_level", "op": "eq", "valor": "alto"},
+        {"any": [
+          {"hecho": "rf_any", "op": "eq", "valor": true},
+          {"hecho": "stress_positive", "op": "eq", "valor": true},
+          {"hecho": "imaging_signal", "op": "eq", "valor": true}
+        ]}
+      ]},
+      "entonces": {"accion_final": "ALTO_RIESGO_CONFIRMADO_EVALUACION_CARDIOLOGICA_RECOMENDADA", "validacion_ml": "CONFIRMADA"},
+      "fuente": "S6",
+      "estado_verificacion": "decision_de_diseno",
+      "explicacion": "El modelo estima riesgo alto y hay evidencia clínica que lo respalda (factores de riesgo, prueba de esfuerzo positiva o señal en imagen)."
+    },
+    {
+      "id": "C02",
+      "tipo": "conclusion",
+      "prioridad": 95,
+      "si": {"all": [{"hecho": "ml_level", "op": "eq", "valor": "incierto"}]},
+      "entonces": {"accion_final": "INCERTIDUMBRE_ALTA_REVISION_CLINICA_REQUERIDA", "validacion_ml": "NO_CONCLUYENTE"},
+      "fuente": "S6",
+      "estado_verificacion": "decision_de_diseno",
+      "explicacion": "La probabilidad del modelo cae en la banda de incertidumbre; se requiere revisión clínica."
+    },
+    {
+      "id": "C03",
+      "tipo": "conclusion",
+      "prioridad": 90,
+      "si": {"all": [
+        {"hecho": "ml_level", "op": "eq", "valor": "bajo"},
+        {"any": [
+          {"hecho": "stress_positive", "op": "eq", "valor": true},
+          {"hecho": "imaging_signal", "op": "eq", "valor": true}
+        ]}
+      ]},
+      "entonces": {"accion_final": "DISCREPANCIA_ML_BAJO_CON_HALLAZGOS_CLINICOS_REVISAR", "validacion_ml": "CUESTIONADA"},
+      "fuente": "S6",
+      "estado_verificacion": "decision_de_diseno",
+      "explicacion": "El modelo estima riesgo bajo, pero hay hallazgos en la prueba de esfuerzo o en imagen: la predicción queda filtrada para revisión."
+    },
+    {
+      "id": "C04",
+      "tipo": "conclusion",
+      "prioridad": 85,
+      "si": {"all": [
+        {"hecho": "ml_level", "op": "eq", "valor": "bajo"},
+        {"hecho": "rf_multiple", "op": "eq", "valor": true}
+      ]},
+      "entonces": {"accion_final": "DISCREPANCIA_ML_BAJO_CON_MULTIPLES_FACTORES_DE_RIESGO_REVISAR", "validacion_ml": "CUESTIONADA"},
+      "fuente": "S6",
+      "estado_verificacion": "decision_de_diseno",
+      "explicacion": "El modelo estima riesgo bajo, pero el paciente acumula varios factores de riesgo: la predicción queda filtrada para revisión."
+    },
+    {
+      "id": "C05",
+      "tipo": "conclusion",
+      "prioridad": 80,
+      "si": {"all": [
+        {"hecho": "ml_level", "op": "eq", "valor": "alto"},
+        {"hecho": "rf_any", "op": "eq", "valor": false},
+        {"hecho": "stress_positive", "op": "eq", "valor": false},
+        {"hecho": "imaging_signal", "op": "eq", "valor": false}
+      ]},
+      "entonces": {"accion_final": "ALTO_RIESGO_SIN_RESPALDO_CLINICO_VERIFICAR_DATOS", "validacion_ml": "CUESTIONADA"},
+      "fuente": "S6",
+      "estado_verificacion": "decision_de_diseno",
+      "explicacion": "El modelo estima riesgo alto, pero ningún dato clínico lo respalda: verificar los datos antes de actuar."
+    },
+    {
+      "id": "C06",
+      "tipo": "conclusion",
+      "prioridad": 50,
+      "si": {"all": [
+        {"hecho": "ml_level", "op": "eq", "valor": "bajo"},
+        {"hecho": "stress_positive", "op": "eq", "valor": false},
+        {"hecho": "imaging_signal", "op": "eq", "valor": false}
+      ]},
+      "entonces": {"accion_final": "RIESGO_BAJO_CONCORDANTE_SEGUIMIENTO_RUTINARIO", "validacion_ml": "CONFIRMADA"},
+      "fuente": "S6",
+      "estado_verificacion": "decision_de_diseno",
+      "explicacion": "El modelo estima riesgo bajo y no hay hallazgos en esfuerzo ni en imagen que lo contradigan; seguimiento rutinario (no equivale a descartar enfermedad)."
+    },
+    {
+      "id": "C99",
+      "tipo": "conclusion",
+      "prioridad": 1,
+      "si": {"all": []},
+      "entonces": {"accion_final": "SIN_CONCLUSION_REVISION_MANUAL", "validacion_ml": "NO_CONCLUYENTE"},
+      "fuente": "S6",
+      "estado_verificacion": "decision_de_diseno",
+      "explicacion": "Red de seguridad: ninguna otra conclusión aplica; revisión manual."
+    }
+  ]
+}

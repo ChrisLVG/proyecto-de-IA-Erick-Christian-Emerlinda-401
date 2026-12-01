@@ -1,0 +1,14 @@
+,informacion_mutua
+thal,0.156
+cp,0.1272
+ca,0.1161
+thalach,0.092
+exang,0.0911
+oldpeak,0.0712
+slope,0.0706
+sex,0.0496
+chol,0.04
+restecg,0.0155
+fbs,0.001
+trestbps,0.0
+age,0.0

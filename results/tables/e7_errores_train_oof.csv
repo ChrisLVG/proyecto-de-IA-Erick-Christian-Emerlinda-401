@@ -1,0 +1,3 @@
+error_ml,n,n_confirmada,n_cuestionada,n_no_concluyente,n_marcados_revision,pct_marcados_revision
+"falsos negativos (y=1, p < t_low)",11,0,11,0,11,100.0
+"falsos positivos (y=0, p >= t_low)",39,15,0,24,24,61.5

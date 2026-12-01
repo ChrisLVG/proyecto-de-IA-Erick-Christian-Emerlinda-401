@@ -1,0 +1,2 @@
+t_evaluacion_s,folds,poblacion,generaciones,semillas_configuradas,semillas_usadas,cota_superior_sin_cache_min,tiempo_real_min,evaluaciones_reales,consultas_totales,tasa_acierto_cache,decision,modo_rapido
+0.1239,5,30,30,10,10,19.2,4.21,1861,9300,0.8,Se mantienen las semillas configuradas.,False

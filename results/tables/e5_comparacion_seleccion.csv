@@ -1,0 +1,5 @@
+metodo,nombre,n_variables,accuracy_media,accuracy_std,precision_media,precision_std,recall_media,recall_std,f1_media,f1_std,roc_auc_media,roc_auc_std,f1_std_entre_subconjuntos
+todas,Todas (13),13,0.8458,0.0414,0.8933,0.056,0.7561,0.0828,0.8162,0.0551,0.8965,0.0428,
+ag,AG (9),9,0.8445,0.0427,0.8849,0.0666,0.765,0.0906,0.8165,0.0566,0.9032,0.0405,
+filtro_mi,Filtro IM top-9,9,0.8431,0.0446,0.8835,0.0671,0.7619,0.0878,0.8148,0.0584,0.9029,0.0415,
+aleatorio,Aleatorio 9 (media de 30),9,0.8008,0.039,0.8371,0.0504,0.7083,0.0856,0.7623,0.056,0.8742,0.0408,0.0408

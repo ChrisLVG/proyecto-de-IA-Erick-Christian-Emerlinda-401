@@ -1,0 +1,52 @@
+{
+  "modelo": "svm",
+  "variables": [
+    "sex",
+    "cp",
+    "chol",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "hiperparametros": {
+    "C": 1.0,
+    "gamma": 0.01,
+    "kernel": "rbf"
+  },
+  "calibracion": {
+    "metodo": "sigmoid",
+    "cv": 5,
+    "ensemble": true
+  },
+  "t_low_calculado": 0.3018148788022741,
+  "t_high_calculado": 0.49193737398337134,
+  "usa_respaldo": false,
+  "motivo_respaldo": null,
+  "recall_objetivo": 0.9,
+  "precision_objetivo": 0.85,
+  "min_positivos_t_high": 10,
+  "t_low": 0.3018148788022741,
+  "t_high": 0.49193737398337134,
+  "recall_en_t_low": 0.9009009009009009,
+  "precision_en_t_low": 0.7194244604316546,
+  "n_positivos_en_t_low": 139,
+  "recall_en_t_high": 0.7747747747747747,
+  "precision_en_t_high": 0.8514851485148515,
+  "n_positivos_en_t_high": 101,
+  "metricas_oof": {
+    "brier": 0.1219,
+    "ece": 0.0843,
+    "log_loss": 0.3916,
+    "roc_auc": 0.9041
+  },
+  "bandas_oof": {
+    "bajo": 103,
+    "incierto": 38,
+    "alto": 101
+  },
+  "ruta_modelo": "results/models/modelo_final.joblib",
+  "modo_rapido": false
+}

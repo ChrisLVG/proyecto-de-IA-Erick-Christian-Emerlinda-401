@@ -1,0 +1,14 @@
+variable,descripcion,grupo,faltantes_train,min,q1,mediana,q3,max,media,std,media_sin_enf,media_con_enf
+age,Edad (años),continua,0,29.0,48.0,56.0,61.0,77.0,54.55,8.997,52.817,56.595
+sex,Sexo,binaria,0,0.0,0.0,1.0,1.0,1.0,0.682,0.467,0.55,0.838
+cp,Tipo de dolor torácico,nominal,0,1.0,2.25,3.0,4.0,4.0,3.153,0.976,2.794,3.577
+trestbps,PA sistólica en reposo (mm Hg),continua,0,94.0,120.0,130.0,140.0,200.0,130.959,17.623,128.756,133.559
+chol,Colesterol sérico (mg/dl),continua,0,126.0,212.0,244.5,277.75,564.0,249.839,52.847,246.092,254.261
+fbs,Glucemia en ayunas (mg/dl),binaria,0,0.0,0.0,0.0,0.0,1.0,0.145,0.352,0.13,0.162
+restecg,ECG en reposo,nominal,0,0.0,0.0,0.0,2.0,2.0,0.979,1.0,0.832,1.153
+thalach,FC máxima alcanzada (lpm),continua,0,71.0,134.5,153.5,166.0,202.0,149.963,22.686,158.496,139.892
+exang,Angina inducida por ejercicio,binaria,0,0.0,0.0,0.0,1.0,1.0,0.326,0.47,0.145,0.541
+oldpeak,Depresión del ST (mm),continua,0,0.0,0.0,0.8,1.6,6.2,0.999,1.123,0.595,1.477
+slope,Pendiente del ST,nominal,0,1.0,1.0,2.0,2.0,3.0,1.587,0.613,1.405,1.802
+ca,Vasos coloreados (fluoroscopia),ordinal,1,0.0,0.0,0.0,1.0,3.0,0.61,0.883,0.244,1.045
+thal,Talio (gammagrafía),nominal,1,3.0,3.0,3.0,7.0,7.0,4.714,1.949,3.733,5.882

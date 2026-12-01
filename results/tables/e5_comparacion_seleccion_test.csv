@@ -1,0 +1,5 @@
+metodo,nombre,accuracy,precision,recall,f1,roc_auc,f1_std_entre_subconjuntos
+todas,Todas (13),0.9344,0.9286,0.9286,0.9286,0.9578,
+ag,AG,0.9016,0.8667,0.9286,0.8966,0.96,
+filtro_mi,Filtro IM top-k,0.9016,0.8667,0.9286,0.8966,0.96,
+aleatorio,Aleatorio (media de 30),0.8738,0.8494,0.8821,0.8648,,0.0348

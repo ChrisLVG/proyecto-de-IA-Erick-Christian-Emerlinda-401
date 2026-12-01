@@ -1,0 +1,14 @@
+variable,veces,frecuencia,en_solucion_final
+age,3,0.3,False
+sex,10,1.0,True
+cp,10,1.0,True
+trestbps,3,0.3,False
+chol,7,0.7,True
+fbs,0,0.0,False
+restecg,3,0.3,False
+thalach,7,0.7,True
+exang,10,1.0,True
+oldpeak,7,0.7,True
+slope,10,1.0,True
+ca,10,1.0,True
+thal,10,1.0,True

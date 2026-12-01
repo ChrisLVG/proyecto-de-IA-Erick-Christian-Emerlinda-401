@@ -1,0 +1,4 @@
+comparacion,metrica,estadistico,p_valor,diferencia_media,n_folds
+ag vs todas,f1,32.5,0.9645,0.0003,15
+ag vs filtro_mi,f1,0.0,0.1797,0.0017,15
+ag vs aleatorio,f1,0.0,0.0001,0.0543,15

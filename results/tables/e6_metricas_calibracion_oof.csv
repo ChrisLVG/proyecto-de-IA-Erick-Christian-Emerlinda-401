@@ -1,0 +1,3 @@
+,brier,ece,log_loss,roc_auc
+sigmoide (elegida),0.1219,0.0843,0.3916,0.9041
+isotónica (comparación),0.1184,0.0733,0.4763,0.9018

@@ -1,0 +1,21 @@
+# Entornos y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Artefactos regenerables con `python run_all.py`
+results/models/*.joblib
+results/logs/
+results/rapido/
+
+# El CSV del dataset SÍ se versiona (requisito de ejecución offline):
+# data/raw/heart_cleveland.csv
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

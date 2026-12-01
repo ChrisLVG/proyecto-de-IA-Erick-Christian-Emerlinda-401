@@ -1,0 +1,13 @@
+sexo,n,con_enfermedad,metrica,valor,ic_inf,ic_sup,remuestreos_validos
+mujer,20,7,accuracy,0.9,0.75,1.0,1000.0
+mujer,20,7,precision,0.7778,0.5,1.0,1000.0
+mujer,20,7,recall,1.0,1.0,1.0,1000.0
+mujer,20,7,f1,0.875,0.6667,1.0,1000.0
+mujer,20,7,roc_auc,0.989,0.94,1.0,1000.0
+mujer,20,7,pct_marcados_revision,50.0,,,
+hombre,41,21,accuracy,0.7561,0.6341,0.878,1000.0
+hombre,41,21,precision,0.6897,0.5357,0.8571,1000.0
+hombre,41,21,recall,0.9524,0.8421,1.0,1000.0
+hombre,41,21,f1,0.8,0.68,0.9092,1000.0
+hombre,41,21,roc_auc,0.9524,0.8666,1.0,1000.0
+hombre,41,21,pct_marcados_revision,29.2683,,,

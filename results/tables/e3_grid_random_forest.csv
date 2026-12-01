@@ -1,0 +1,10 @@
+params,mean_test_score,std_test_score,rank_test_score
+"{'clf__max_depth': None, 'clf__min_samples_leaf': 3}",0.7966,0.041,1
+"{'clf__max_depth': 8, 'clf__min_samples_leaf': 3}",0.7966,0.041,1
+"{'clf__max_depth': 8, 'clf__min_samples_leaf': 1}",0.7923,0.0604,3
+"{'clf__max_depth': 4, 'clf__min_samples_leaf': 1}",0.7915,0.0432,4
+"{'clf__max_depth': None, 'clf__min_samples_leaf': 1}",0.7872,0.0588,5
+"{'clf__max_depth': None, 'clf__min_samples_leaf': 5}",0.787,0.0284,6
+"{'clf__max_depth': 8, 'clf__min_samples_leaf': 5}",0.787,0.0284,6
+"{'clf__max_depth': 4, 'clf__min_samples_leaf': 5}",0.7866,0.0449,8
+"{'clf__max_depth': 4, 'clf__min_samples_leaf': 3}",0.784,0.0404,9

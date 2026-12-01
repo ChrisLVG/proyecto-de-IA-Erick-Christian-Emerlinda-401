@@ -1,0 +1,5 @@
+modelo,VN,FP,FN,VP
+random_forest,28,5,2,26
+svm,31,2,2,26
+final_t_low,22,11,1,27
+final_05,28,5,2,26

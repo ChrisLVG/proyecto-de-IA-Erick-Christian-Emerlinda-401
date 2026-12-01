@@ -1,0 +1,34 @@
+{
+  "modelo_elegido": "svm",
+  "nombre": "SVM (RBF)",
+  "criterio": "Mayor F1 medio en CV anidada 5x3 (externa) / 5 (interna) sobre train; desempate por Recall medio y después orden alfabético.",
+  "hiperparametros": {
+    "C": 1.0,
+    "gamma": 0.01,
+    "kernel": "rbf"
+  },
+  "hiperparametros_todos": {
+    "random_forest": {
+      "max_depth": null,
+      "min_samples_leaf": 3
+    },
+    "svm": {
+      "C": 1.0,
+      "gamma": 0.01,
+      "kernel": "rbf"
+    }
+  },
+  "f1_cv_anidada": {
+    "random_forest": 0.7877,
+    "svm": 0.8108
+  },
+  "recall_cv_anidada": {
+    "random_forest": 0.771,
+    "svm": 0.7531
+  },
+  "tiempo_segundos": {
+    "random_forest": 135.3,
+    "svm": 14.2
+  },
+  "modo_rapido": false
+}

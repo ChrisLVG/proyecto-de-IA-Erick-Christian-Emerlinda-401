@@ -1,0 +1,21 @@
+modelo,nombre,metrica,valor,ic_inf,ic_sup,remuestreos_validos
+random_forest,"Random Forest (13 var., umbral 0.5)",accuracy,0.8852,0.8033,0.9508,1000
+random_forest,"Random Forest (13 var., umbral 0.5)",precision,0.8387,0.7058,0.96,1000
+random_forest,"Random Forest (13 var., umbral 0.5)",recall,0.9286,0.8213,1.0,1000
+random_forest,"Random Forest (13 var., umbral 0.5)",f1,0.8814,0.7843,0.9539,1000
+random_forest,"Random Forest (13 var., umbral 0.5)",roc_auc,0.9502,0.8878,0.9933,1000
+svm,"SVM (13 var., umbral 0.5)",accuracy,0.9344,0.8689,0.9836,1000
+svm,"SVM (13 var., umbral 0.5)",precision,0.9286,0.8182,1.0,1000
+svm,"SVM (13 var., umbral 0.5)",recall,0.9286,0.8213,1.0,1000
+svm,"SVM (13 var., umbral 0.5)",f1,0.9286,0.8462,0.9855,1000
+svm,"SVM (13 var., umbral 0.5)",roc_auc,0.9578,0.8968,1.0,1000
+final_t_low,"Sistema final (9 var., calibrado, p ≥ t_low)",accuracy,0.8033,0.7049,0.9016,1000
+final_t_low,"Sistema final (9 var., calibrado, p ≥ t_low)",precision,0.7105,0.5682,0.8529,1000
+final_t_low,"Sistema final (9 var., calibrado, p ≥ t_low)",recall,0.9643,0.88,1.0,1000
+final_t_low,"Sistema final (9 var., calibrado, p ≥ t_low)",f1,0.8182,0.7077,0.9057,1000
+final_t_low,"Sistema final (9 var., calibrado, p ≥ t_low)",roc_auc,0.96,0.9011,1.0,1000
+final_05,"Sistema final (9 var., calibrado, p ≥ 0.5)",accuracy,0.8852,0.8033,0.9512,1000
+final_05,"Sistema final (9 var., calibrado, p ≥ 0.5)",precision,0.8387,0.7143,0.9643,1000
+final_05,"Sistema final (9 var., calibrado, p ≥ 0.5)",recall,0.9286,0.8213,1.0,1000
+final_05,"Sistema final (9 var., calibrado, p ≥ 0.5)",f1,0.8814,0.7917,0.9565,1000
+final_05,"Sistema final (9 var., calibrado, p ≥ 0.5)",roc_auc,0.96,0.9011,1.0,1000

@@ -1,0 +1,6 @@
+metrica,estadistico,p_valor,diferencia_media,n_folds
+accuracy,3.0,0.0074,-0.029,15
+precision,3.0,0.0019,-0.072,15
+recall,8.0,0.1557,0.0179,15
+f1,9.0,0.0107,-0.0232,15
+roc_auc,55.0,0.804,0.0008,15

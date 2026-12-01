@@ -1,0 +1,45 @@
+{
+  "variables": [
+    "sex",
+    "cp",
+    "chol",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "cromosoma": "0110100111111",
+  "n_variables": 9,
+  "variables_descartadas": [
+    "age",
+    "trestbps",
+    "fbs",
+    "restecg"
+  ],
+  "fitness_ag": 0.8304587234819794,
+  "f1_cv_5x3": 0.8165430042975145,
+  "fitness_medio_5x3": 0.8096199273744376,
+  "semillas_que_lo_encontraron": 7,
+  "semillas_usadas": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "criterio": "Mayor fitness medio (F1 CV 5x3 - lambda*n/13) entre los mejores de cada semilla; desempate: menos variables, más semillas, orden lexicográfico.",
+  "modelo": "svm",
+  "hiperparametros": {
+    "C": 1.0,
+    "gamma": 0.01,
+    "kernel": "rbf"
+  },
+  "modo_rapido": false
+}
